@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+:root {
+  --mode-color: #FFC107;
+  --mode-glow: rgba(255, 193, 7, 0.35);
+  --mode-tint: rgba(255, 193, 7, 0.12);
+}
+
+html,
+body {
+  background-color: #0a0a0f;
+  color: #f1f5f9;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* HiOS 14/15 Dark Neumorphism Surfaces */
+.hios-surface {
+  background: linear-gradient(145deg, rgba(22, 23, 34, 0.92), rgba(13, 14, 21, 0.96));
+  box-shadow:
+    10px 10px 24px rgba(3, 3, 6, 0.72),
+    -6px -6px 18px rgba(38, 42, 60, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(18px);
+}
+
+.hios-inset {
+  background: linear-gradient(145deg, rgba(10, 10, 16, 0.95), rgba(18, 19, 28, 0.88));
+  box-shadow:
+    inset 4px 4px 10px rgba(3, 3, 6, 0.82),
+    inset -3px -3px 8px rgba(38, 42, 60, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.045);
+}
+
+.hios-mode-transition {
+  transition:
+    color 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    stroke 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes edgePulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.6;
+  }
+}
+
+.animate-edge-handle {
+  animation: edgePulse 1.2s ease-in-out infinite;
+}
+
+@keyframes shockwaveExpand {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.animate-shockwave-1 {
+  animation: shockwaveExpand 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-shockwave-2 {
+  animation: shockwaveExpand 0.72s cubic-bezier(0.16, 1, 0.3, 1) 0.12s forwards;
+}
+
+.animate-shockwave-3 {
+  animation: shockwaveExpand 0.78s cubic-bezier(0.16, 1, 0.3, 1) 0.24s forwards;
+}
+
+@keyframes boostClaimFloat {
+  0% {
+    transform: translateY(8px) scale(0.92);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(0px) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-34px) scale(1);
+    opacity: 0;
+  }
+}
+
+.animate-boost-claim {
+  animation: boostClaimFloat 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gaugeContractSpring {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.8);
+  }
+  75% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-gauge-morph {
+  animation: gaugeContractSpring 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-edge-handle,
+  .animate-shockwave-1,
+  .animate-shockwave-2,
+  .animate-shockwave-3,
+  .animate-boost-claim,
+  .animate-gauge-morph {
+    animation: none !important;
+  }
+}

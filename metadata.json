@@ -1,0 +1,6 @@
+{
+  "name": "Tecno Game Booster",
+  "description": "Réplique fonctionnelle et visuelle de Game Space 4.0 / Game Assistant 4.0 (HiOS) pour TECNO POP 8 avec moteur de décision, simulateur temps réel et export complet du projet Android Kotlin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
